@@ -1,0 +1,163 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Numéro du livre -->
+    <EditText
+        android:id="@+id/numLivre"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:hint="Num"
+        android:layout_marginTop="16dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="32dp" />
+
+    <!-- Titre -->
+    <EditText
+        android:id="@+id/titreLivre"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:hint="Titre"
+        android:layout_below="@id/numLivre"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="32dp" />
+
+    <!-- Auteur -->
+    <EditText
+        android:id="@+id/auteurLivre"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:hint="Auteur"
+        android:layout_below="@id/titreLivre"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="32dp" />
+
+    <!-- Année de parution -->
+    <EditText
+        android:id="@+id/anneeLivre"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:hint="Année de parution"
+        android:layout_below="@id/auteurLivre"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="32dp" />
+
+    <!-- Nombre de pages -->
+    <EditText
+        android:id="@+id/pagesLivre"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de pages"
+        android:layout_below="@id/anneeLivre"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="32dp" />
+
+    <!-- Bouton Sauvegarder -->
+    <Button
+        android:id="@+id/btnSauvegarder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sauvegarder"
+        android:layout_below="@id/pagesLivre"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="32dp"
+        android:layout_alignParentStart="true" />
+
+    <!-- Age du livre (non modifiable) -->
+    <TextView
+        android:id="@+id/ageLivre"
+        android:layout_width="200dp"
+        android:layout_height="42dp"
+        android:layout_alignTop="@id/btnSauvegarder"
+        android:layout_marginStart="16dp"
+        android:layout_toEndOf="@id/btnSauvegarder"
+        android:text="Age du livre" />
+
+    <!-- Alignement horizontal des boutons radio, champ de recherche et bouton Go -->
+    <LinearLayout
+        android:id="@+id/layoutRecherche"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/btnSauvegarder"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Boutons Radio pour la recherche -->
+        <RadioGroup
+            android:id="@+id/radioGroupRecherche"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Titre" />
+
+            <RadioButton
+                android:id="@+id/radioAuteur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Auteur" />
+
+            <RadioButton
+                android:id="@+id/radioAnnee"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Année" />
+        </RadioGroup>
+
+        <!-- Champ de recherche -->
+        <EditText
+            android:id="@+id/rechercheLivre"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:hint="Votre recherche ici"
+            android:layout_marginStart="16dp" />
+
+        <!-- Bouton Go -->
+        <Button
+            android:id="@+id/btnGo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Go"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Grande zone de résultats de recherche -->
+    <TextView
+        android:id="@+id/resultatRecherche"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="#EFEFEF"
+        android:text="Résultat recherche"
+        android:gravity="center_vertical|center_horizontal"
+        android:layout_below="@id/layoutRecherche"
+        android:layout_marginTop="16dp" />
+
+    <!-- Bouton Modifier -->
+    <Button
+        android:id="@+id/btnModifier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Modifier"
+        android:layout_below="@id/resultatRecherche"
+        android:layout_alignStart="@id/resultatRecherche"
+        android:layout_marginTop="16dp" />
+
+    <!-- Bouton Supprimer -->
+    <Button
+        android:id="@+id/btnSupprimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Supprimer"
+        android:layout_below="@id/resultatRecherche"
+        android:layout_toEndOf="@id/btnModifier"
+        android:layout_marginStart="16dp"
+        android:layout_alignTop="@id/btnModifier" />
+
+</RelativeLayout>
